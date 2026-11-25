@@ -18,6 +18,8 @@ export(transform_jdatetime)
 import(ggplot2)
 import(rlang)
 import(shide)
-importFrom(scales,breaks_pretty)
-importFrom(scales,censor)
-importFrom(scales,fullseq)
+importFrom(scales,
+  breaks_pretty,
+  censor,
+  fullseq
+)

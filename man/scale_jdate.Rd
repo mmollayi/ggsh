@@ -130,24 +130,28 @@ bounds values with \code{NA}.
 \item{sec.axis}{\code{\link[ggplot2:sec_axis]{sec_axis()}} is used to specify a secondary axis.}
 }
 \description{
-Position scales for Jalali date and date-time data
+These scales are designed for variables of class \code{jdate} and \code{jdatetime}
+from the \code{shide} package. They behave similarly to ggplot2 position scales
+for \code{Date}and \code{POSIXct} data, but generate breaks and labels using the
+Jalali calendar.
 }
 \examples{
 library(ggplot2)
 
-last_month <- shide::jdate_now() - 0:29
+one_month <- jdate("1405-05-15") + 0:29
 set.seed(1)
-df <- data.frame(
-  date = last_month,
-  price = runif(30)
-)
+df <- data.frame(date = one_month, price = runif(30))
 base <- ggplot(df, aes(date, price)) +
   geom_line()
 
-base + scale_x_jdate(date_labels = "\%m-\%d")
-base + scale_x_jdate(date_breaks = "1 week", date_minor_breaks = "1 day", expand = c(0, 0))
-
+base +
+  scale_x_date(
+    date_breaks = "1 week",
+    date_labels = "\%m/\%d",
+    date_minor_breaks = "1 day",
+    expand = c(0, 0)
+  )
 # Set limits
-base + scale_x_jdate(limits = c(shide::jdate_now() - 7, NA))
+base + scale_x_jdate(limits = c(one_month[30] - 7, NA))
 
 }

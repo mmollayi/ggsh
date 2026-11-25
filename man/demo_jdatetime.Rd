@@ -21,6 +21,6 @@ and testing scale behavior.
 demo_jdatetime(jdate(c("1405-01-01", "1406-01-01")))
 }
 \seealso{
-\code{\link[scales:demo_continuous]{scales::demo_datetime()}}
+\code{\link[scales:demo_datetime]{scales::demo_datetime()}}
 }
 \keyword{internal}
