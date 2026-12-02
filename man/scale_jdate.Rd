@@ -4,6 +4,8 @@
 \alias{scale_jdate}
 \alias{scale_x_jdate}
 \alias{scale_y_jdate}
+\alias{scale_x_jdatetime}
+\alias{scale_y_jdatetime}
 \title{Position scales for Jalali date and date-time data}
 \usage{
 scale_x_jdate(
@@ -37,6 +39,40 @@ scale_y_jdate(
   position = "bottom",
   sec.axis = waiver()
 )
+
+scale_x_jdatetime(
+  name = waiver(),
+  breaks = waiver(),
+  date_breaks = waiver(),
+  labels = waiver(),
+  date_labels = waiver(),
+  minor_breaks = waiver(),
+  date_minor_breaks = waiver(),
+  timezone = NULL,
+  limits = NULL,
+  expand = waiver(),
+  oob = censor,
+  guide = waiver(),
+  position = "bottom",
+  sec.axis = waiver()
+)
+
+scale_y_jdatetime(
+  name = waiver(),
+  breaks = waiver(),
+  date_breaks = waiver(),
+  labels = waiver(),
+  date_labels = waiver(),
+  minor_breaks = waiver(),
+  date_minor_breaks = waiver(),
+  timezone = NULL,
+  limits = NULL,
+  expand = waiver(),
+  oob = censor,
+  guide = waiver(),
+  position = "bottom",
+  sec.axis = waiver()
+)
 }
 \arguments{
 \item{name}{The name of the scale. Used as the axis or legend title. If
@@ -48,7 +84,7 @@ omitted.}
 \itemize{
 \item \code{NULL} for no breaks
 \item \code{waiver()} for the breaks specified by \code{date_breaks}
-\item A \code{Date}/\code{POSIXct} vector giving positions of breaks
+\item A \code{jdate} or \code{jdatetime} vector giving positions of breaks
 \item A function that takes the limits as input and returns breaks as output
 }}
 
@@ -72,14 +108,14 @@ notation.
 }}
 
 \item{date_labels}{A string giving the formatting specification for the
-labels. Codes are defined in \code{\link[=strftime]{strftime()}}. If both \code{labels}
+labels. Codes are defined in \link[shide:shide-format]{shide::shide-format}. If both \code{labels}
 and \code{date_labels} are specified, \code{date_labels} wins.}
 
 \item{minor_breaks}{One of:
 \itemize{
 \item \code{NULL} for no breaks
 \item \code{waiver()} for the breaks specified by \code{date_minor_breaks}
-\item A \code{Date}/\code{POSIXct} vector giving positions of minor breaks
+\item A \code{jdate} or \code{jdatetime} vector giving positions of minor breaks
 \item A function that takes the limits as input and returns minor breaks as
 output
 }}
@@ -92,15 +128,17 @@ optionally followed by 's'.}
 
 \item{limits}{One of:
 \itemize{
-\item \code{NULL} to use the default scale range
-\item A numeric vector of length two providing limits of the scale.
-Use \code{NA} to refer to the existing minimum or maximum
+\item \code{NULL} to use the default scale range.
+\item A \code{jdate} or \code{jdatetime} vector of length two providing limits of the
+scale. The vector must have the same class as the data used by the
+scale (\code{jdate} for \code{scale_x_jdate()} and \code{jdatetime} for
+\code{scale_x_jdatetime()}). Use \code{NA} to refer to the existing minimum or maximum.
+Note that setting limits will \strong{remove} data outside of the limits.
+If the purpose is to zoom, use the limit argument in the coordinate system
+(see \code{\link[ggplot2:coord_cartesian]{ggplot2::coord_cartesian()}}).
 \item A function that accepts the existing (automatic) limits and returns
 new limits. Also accepts rlang \link[rlang:as_function]{lambda} function
 notation.
-Note that setting limits on positional scales will \strong{remove} data outside of the limits.
-If the purpose is to zoom, use the limit argument in the coordinate system
-(see \code{\link[ggplot2:coord_cartesian]{coord_cartesian()}}).
 }}
 
 \item{expand}{For position scales, a vector of range expansion constants used to add some
@@ -128,11 +166,14 @@ bounds values with \code{NA}.
 \code{left} or \code{right} for y axes, \code{top} or \code{bottom} for x axes.}
 
 \item{sec.axis}{\code{\link[ggplot2:sec_axis]{sec_axis()}} is used to specify a secondary axis.}
+
+\item{timezone}{The timezone to use for display on the axes. The default
+(\code{NULL}) uses the timezone encoded in the data.}
 }
 \description{
 These scales are designed for variables of class \code{jdate} and \code{jdatetime}
 from the \code{shide} package. They behave similarly to ggplot2 position scales
-for \code{Date}and \code{POSIXct} data, but generate breaks and labels using the
+for \code{Date} and \code{POSIXct} data, but generate breaks and labels using the
 Jalali calendar.
 }
 \examples{
@@ -145,7 +186,7 @@ base <- ggplot(df, aes(date, price)) +
   geom_line()
 
 base +
-  scale_x_date(
+  scale_x_jdate(
     date_breaks = "1 week",
     date_labels = "\%m/\%d",
     date_minor_breaks = "1 day",
@@ -154,4 +195,7 @@ base +
 # Set limits
 base + scale_x_jdate(limits = c(one_month[30] - 7, NA))
 
+}
+\seealso{
+\code{\link[ggplot2:scale_x_date]{ggplot2::scale_x_date()}}
 }

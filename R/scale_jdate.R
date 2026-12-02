@@ -2,9 +2,37 @@
 #'
 #' These scales are designed for variables of class `jdate` and `jdatetime`
 #' from the `shide` package. They behave similarly to ggplot2 position scales
-#' for `Date`and `POSIXct` data, but generate breaks and labels using the
+#' for `Date` and `POSIXct` data, but generate breaks and labels using the
 #' Jalali calendar.
+#'
 #' @inheritParams ggplot2::scale_x_date
+#' @param breaks One of:
+#'   - `NULL` for no breaks
+#'   - `waiver()` for the breaks specified by `date_breaks`
+#'   - A `jdate` or `jdatetime` vector giving positions of breaks
+#'   - A function that takes the limits as input and returns breaks as output
+#' @param minor_breaks One of:
+#'   - `NULL` for no breaks
+#'   - `waiver()` for the breaks specified by `date_minor_breaks`
+#'   - A `jdate` or `jdatetime` vector giving positions of minor breaks
+#'   - A function that takes the limits as input and returns minor breaks as
+#'     output
+#' @param limits One of:
+#'   - `NULL` to use the default scale range.
+#'   - A `jdate` or `jdatetime` vector of length two providing limits of the
+#'     scale. The vector must have the same class as the data used by the
+#'     scale (`jdate` for `scale_x_jdate()` and `jdatetime` for
+#'     `scale_x_jdatetime()`). Use `NA` to refer to the existing minimum or maximum.
+#'   Note that setting limits will **remove** data outside of the limits.
+#'   If the purpose is to zoom, use the limit argument in the coordinate system
+#'   (see [ggplot2::coord_cartesian()]).
+#'   - A function that accepts the existing (automatic) limits and returns
+#'     new limits. Also accepts rlang [lambda][rlang::as_function()] function
+#'     notation.
+#' @param date_labels A string giving the formatting specification for the
+#'   labels. Codes are defined in [shide::shide-format]. If both `labels`
+#'   and `date_labels` are specified, `date_labels` wins.
+#' @seealso [ggplot2::scale_x_date()]
 #' @examples
 #' library(ggplot2)
 #'
@@ -15,7 +43,7 @@
 #'   geom_line()
 #'
 #' base +
-#'   scale_x_date(
+#'   scale_x_jdate(
 #'     date_breaks = "1 week",
 #'     date_labels = "%m/%d",
 #'     date_minor_breaks = "1 day",
@@ -33,25 +61,50 @@ scale_type.jdate <- function(x) c("jdate", "continuous")
 #' @export
 scale_type.jdatetime <- function(x) c("jdatetime", "continuous")
 
-x_aes <- c("x", "xmin", "xmax", "xend", "xintercept")
-y_aes <- c("y", "ymin", "ymax", "yend", "yintercept")
+x_aes <- c(
+    "x",
+    "xmin",
+    "xmax",
+    "xend",
+    "xintercept",
+    "xmin_final",
+    "xmax_final",
+    "xlower",
+    "xmiddle",
+    "xupper",
+    "x0"
+)
+y_aes <- c(
+    "y",
+    "ymin",
+    "ymax",
+    "yend",
+    "yintercept",
+    "ymin_final",
+    "ymax_final",
+    "lower",
+    "middle",
+    "upper",
+    "y0"
+)
 
 #' @rdname scale_jdate
 #' @export
-scale_x_jdate <- function(name = waiver(),
-                          breaks = waiver(),
-                          date_breaks = waiver(),
-                          labels = waiver(),
-                          date_labels = waiver(),
-                          minor_breaks = waiver(),
-                          date_minor_breaks = waiver(),
-                          limits = NULL,
-                          expand = waiver(),
-                          oob = censor,
-                          guide = waiver(),
-                          position = "bottom",
-                          sec.axis = waiver()) {
-
+scale_x_jdate <- function(
+    name = waiver(),
+    breaks = waiver(),
+    date_breaks = waiver(),
+    labels = waiver(),
+    date_labels = waiver(),
+    minor_breaks = waiver(),
+    date_minor_breaks = waiver(),
+    limits = NULL,
+    expand = waiver(),
+    oob = censor,
+    guide = waiver(),
+    position = "bottom",
+    sec.axis = waiver()
+) {
     sc <- jdatetime_scale(
         x_aes,
         "jdate",
@@ -75,20 +128,21 @@ scale_x_jdate <- function(name = waiver(),
 
 #' @rdname scale_jdate
 #' @export
-scale_y_jdate <- function(name = waiver(),
-                          breaks = waiver(),
-                          date_breaks = waiver(),
-                          labels = waiver(),
-                          date_labels = waiver(),
-                          minor_breaks = waiver(),
-                          date_minor_breaks = waiver(),
-                          limits = NULL,
-                          expand = waiver(),
-                          oob = censor,
-                          guide = waiver(),
-                          position = "bottom",
-                          sec.axis = waiver()) {
-
+scale_y_jdate <- function(
+    name = waiver(),
+    breaks = waiver(),
+    date_breaks = waiver(),
+    labels = waiver(),
+    date_labels = waiver(),
+    minor_breaks = waiver(),
+    date_minor_breaks = waiver(),
+    limits = NULL,
+    expand = waiver(),
+    oob = censor,
+    guide = waiver(),
+    position = "bottom",
+    sec.axis = waiver()
+) {
     sc <- jdatetime_scale(
         y_aes,
         "jdate",
@@ -110,22 +164,24 @@ scale_y_jdate <- function(name = waiver(),
     ggplot2:::set_sec_axis(sec.axis, sc)
 }
 
+#' @rdname scale_jdate
 #' @export
-scale_x_jdatetime <- function(name = waiver(),
-                             breaks = waiver(),
-                             date_breaks = waiver(),
-                             labels = waiver(),
-                             date_labels = waiver(),
-                             minor_breaks = waiver(),
-                             date_minor_breaks = waiver(),
-                             timezone = NULL,
-                             limits = NULL,
-                             expand = waiver(),
-                             oob = censor,
-                             guide = waiver(),
-                             position = "bottom",
-                             sec.axis = waiver()) {
-
+scale_x_jdatetime <- function(
+    name = waiver(),
+    breaks = waiver(),
+    date_breaks = waiver(),
+    labels = waiver(),
+    date_labels = waiver(),
+    minor_breaks = waiver(),
+    date_minor_breaks = waiver(),
+    timezone = NULL,
+    limits = NULL,
+    expand = waiver(),
+    oob = censor,
+    guide = waiver(),
+    position = "bottom",
+    sec.axis = waiver()
+) {
     sc <- jdatetime_scale(
         x_aes,
         "jdatetime",
@@ -148,16 +204,69 @@ scale_x_jdatetime <- function(name = waiver(),
     ggplot2:::set_sec_axis(sec.axis, sc)
 }
 
-jdatetime_scale <- function(aesthetics, transform,
-                            palette, breaks = breaks_pretty(), minor_breaks = waiver(),
-                            labels = waiver(), date_breaks = waiver(),
-                            date_labels = waiver(),
-                            date_minor_breaks = waiver(), timezone = NULL,
-                            guide = "legend", call = caller_call(), ...) {
+#' @rdname scale_jdate
+#' @export
+scale_y_jdatetime <- function(
+    name = waiver(),
+    breaks = waiver(),
+    date_breaks = waiver(),
+    labels = waiver(),
+    date_labels = waiver(),
+    minor_breaks = waiver(),
+    date_minor_breaks = waiver(),
+    timezone = NULL,
+    limits = NULL,
+    expand = waiver(),
+    oob = censor,
+    guide = waiver(),
+    position = "bottom",
+    sec.axis = waiver()
+) {
+    sc <- jdatetime_scale(
+        y_aes,
+        "jdatetime",
+        name = name,
+        palette = identity,
+        breaks = breaks,
+        date_breaks = date_breaks,
+        labels = labels,
+        date_labels = date_labels,
+        minor_breaks = minor_breaks,
+        date_minor_breaks = date_minor_breaks,
+        timezone = timezone,
+        guide = guide,
+        limits = limits,
+        expand = expand,
+        oob = oob,
+        position = position
+    )
+
+    ggplot2:::set_sec_axis(sec.axis, sc)
+}
+
+jdatetime_scale <- function(
+    aesthetics,
+    transform,
+    palette,
+    breaks = breaks_pretty(),
+    minor_breaks = waiver(),
+    labels = waiver(),
+    date_breaks = waiver(),
+    date_labels = waiver(),
+    date_minor_breaks = waiver(),
+    timezone = NULL,
+    guide = "legend",
+    call = caller_call(),
+    ...
+) {
     call <- call %||% rlang::current_call()
 
-    if (is.character(breaks)) breaks <- breaks_width_ggsh(breaks)
-    if (is.character(minor_breaks)) minor_breaks <- breaks_width_ggsh(minor_breaks)
+    if (is.character(breaks)) {
+        breaks <- breaks_width_ggsh(breaks)
+    }
+    if (is.character(minor_breaks)) {
+        minor_breaks <- breaks_width_ggsh(minor_breaks)
+    }
 
     if (!is_waiver(date_breaks)) {
         check_string(date_breaks)
@@ -217,7 +326,8 @@ jdatetime_scale <- function(aesthetics, transform,
 }
 
 ScaleContinuousJdate <- ggproto(
-    "ScaleContinuousJdate", ScaleContinuous,
+    "ScaleContinuousJdate",
+    ScaleContinuous,
     secondary.axis = waiver(),
     map = function(self, x, limits = self$get_limits()) {
         self$oob(x, limits)
@@ -239,7 +349,10 @@ ScaleContinuousJdate <- ggproto(
         breaks <- ggproto_parent(ScaleContinuous, self)$break_info(range)
         if (!(is_waiver(self$secondary.axis) || self$secondary.axis$empty())) {
             self$secondary.axis$init(self)
-            breaks <- c(breaks, self$secondary.axis$break_info(breaks$range, self))
+            breaks <- c(
+                breaks,
+                self$secondary.axis$break_info(breaks$range, self)
+            )
         }
         breaks
     },
@@ -260,7 +373,8 @@ ScaleContinuousJdate <- ggproto(
 )
 
 ScaleContinuousJdatetime <- ggproto(
-    "ScaleContinuousJdatetime", ScaleContinuous,
+    "ScaleContinuousJdatetime",
+    ScaleContinuous,
     secondary.axis = waiver(),
     timezone = NULL,
     map = function(self, x, limits = self$get_limits()) {
@@ -290,7 +404,10 @@ ScaleContinuousJdatetime <- ggproto(
         breaks <- ggproto_parent(ScaleContinuous, self)$break_info(range)
         if (!(is_waiver(self$secondary.axis) || self$secondary.axis$empty())) {
             self$secondary.axis$init(self)
-            breaks <- c(breaks, self$secondary.axis$break_info(breaks$range, self))
+            breaks <- c(
+                breaks,
+                self$secondary.axis$break_info(breaks$range, self)
+            )
         }
         breaks
     },
