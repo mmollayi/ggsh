@@ -102,8 +102,7 @@ scale_x_jdate <- function(
     expand = waiver(),
     oob = censor,
     guide = waiver(),
-    position = "bottom",
-    sec.axis = waiver()
+    position = "bottom"
 ) {
     sc <- jdatetime_scale(
         x_aes,
@@ -123,7 +122,7 @@ scale_x_jdate <- function(
         position = position
     )
 
-    ggplot2:::set_sec_axis(sec.axis, sc)
+    sc
 }
 
 #' @rdname scale_jdate
@@ -140,8 +139,7 @@ scale_y_jdate <- function(
     expand = waiver(),
     oob = censor,
     guide = waiver(),
-    position = "bottom",
-    sec.axis = waiver()
+    position = "bottom"
 ) {
     sc <- jdatetime_scale(
         y_aes,
@@ -161,7 +159,7 @@ scale_y_jdate <- function(
         position = position
     )
 
-    ggplot2:::set_sec_axis(sec.axis, sc)
+    sc
 }
 
 #' @rdname scale_jdate
@@ -179,8 +177,7 @@ scale_x_jdatetime <- function(
     expand = waiver(),
     oob = censor,
     guide = waiver(),
-    position = "bottom",
-    sec.axis = waiver()
+    position = "bottom"
 ) {
     sc <- jdatetime_scale(
         x_aes,
@@ -201,7 +198,7 @@ scale_x_jdatetime <- function(
         position = position
     )
 
-    ggplot2:::set_sec_axis(sec.axis, sc)
+    sc
 }
 
 #' @rdname scale_jdate
@@ -219,8 +216,7 @@ scale_y_jdatetime <- function(
     expand = waiver(),
     oob = censor,
     guide = waiver(),
-    position = "bottom",
-    sec.axis = waiver()
+    position = "bottom"
 ) {
     sc <- jdatetime_scale(
         y_aes,
@@ -241,7 +237,7 @@ scale_y_jdatetime <- function(
         position = position
     )
 
-    ggplot2:::set_sec_axis(sec.axis, sc)
+    sc
 }
 
 jdatetime_scale <- function(

@@ -20,8 +20,7 @@ scale_x_jdate(
   expand = waiver(),
   oob = censor,
   guide = waiver(),
-  position = "bottom",
-  sec.axis = waiver()
+  position = "bottom"
 )
 
 scale_y_jdate(
@@ -36,8 +35,7 @@ scale_y_jdate(
   expand = waiver(),
   oob = censor,
   guide = waiver(),
-  position = "bottom",
-  sec.axis = waiver()
+  position = "bottom"
 )
 
 scale_x_jdatetime(
@@ -53,8 +51,7 @@ scale_x_jdatetime(
   expand = waiver(),
   oob = censor,
   guide = waiver(),
-  position = "bottom",
-  sec.axis = waiver()
+  position = "bottom"
 )
 
 scale_y_jdatetime(
@@ -70,8 +67,7 @@ scale_y_jdatetime(
   expand = waiver(),
   oob = censor,
   guide = waiver(),
-  position = "bottom",
-  sec.axis = waiver()
+  position = "bottom"
 )
 }
 \arguments{
@@ -164,8 +160,6 @@ bounds values with \code{NA}.
 
 \item{position}{For position scales, The position of the axis.
 \code{left} or \code{right} for y axes, \code{top} or \code{bottom} for x axes.}
-
-\item{sec.axis}{\code{\link[ggplot2:sec_axis]{sec_axis()}} is used to specify a secondary axis.}
 
 \item{timezone}{The timezone to use for display on the axes. The default
 (\code{NULL}) uses the timezone encoded in the data.}
