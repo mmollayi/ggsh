@@ -30,7 +30,7 @@ demo_ggplot <- function(x, scale_name, ...) {
 #' @return A ggplot object demonstrating the appearance of a jdatetime scale.
 #' @seealso [scales::demo_datetime()]
 #' @examples
-#' demo_jdatetime(jdate(c("1405-01-01", "1406-01-01")))
+#' demo_jdatetime(shide::jdate(c("1405-01-01", "1406-01-01")))
 #' @keywords internal
 #' @export
 demo_jdatetime <- function(x, ...) {

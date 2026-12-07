@@ -41,7 +41,7 @@ Examples include "2 days",  "15 min" and "15 minute".
 }
 
 \examples{
-three_months <- jdatetime(c("1405-06-01", "1405-09-01"), format = "\%F")
+three_months <- shide::jdatetime(c("1405-06-01", "1405-09-01"), format = "\%F")
 demo_jdatetime(three_months)
 demo_jdatetime(
     three_months,

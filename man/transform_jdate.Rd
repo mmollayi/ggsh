@@ -21,7 +21,7 @@ Create transformation objects for \code{jdate} and \code{jdatetime} values for u
 with \code{ggsh} scales such as \code{scale_x_jdate()} and \code{scale_x_jdatetime()}.
 }
 \examples{
-dates <- jdate(c("1400-01-01", "1401-01-01", "1402-01-01"))
+dates <- shide::jdate(c("1400-01-01", "1401-01-01", "1402-01-01"))
 # Create a transformation object
 trans <- transform_jdate()
 # Transform Jalali dates to numeric values
@@ -33,7 +33,7 @@ trans$format(trans$breaks(range(dates)))
 
 # Use a specific time zone when converting back from numeric values
 trans <- transform_jdatetime(tz = "UTC")
-times <- jdatetime("1403-01-01 09:00:00", tz = "Asia/Tehran") + 0:1
+times <- shide::jdatetime("1403-01-01 09:00:00", tz = "Asia/Tehran") + 0:1
 trans$inverse(trans$transform(times))
 }
 \seealso{

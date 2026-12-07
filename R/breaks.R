@@ -29,7 +29,7 @@
 #' a positive integer and "unit" is a valid date or time unit.
 #' Examples include "2 days",  "15 min" and "15 minute".
 #' @examples
-#' three_months <- jdatetime(c("1405-06-01", "1405-09-01"), format = "%F")
+#' three_months <- shide::jdatetime(c("1405-06-01", "1405-09-01"), format = "%F")
 #' demo_jdatetime(three_months)
 #' demo_jdatetime(
 #'     three_months,
@@ -100,8 +100,10 @@ offset_by.jdatetime <- function(x, size) {
 #' @return An object of the same class as `x` (`jdate` or `jdatetime`).
 #' @inheritSection breaks_width_ggsh Interval specification
 #' @examples
-#' fullseq(jdate(c("1405-05-11", "1405-06-15")), "1 month")
-#' fullseq(jdatetime(c("1405-05-11 10:12:00", "1405-05-11 11:45:00")), "1 hour")
+#' library(scales)
+#'
+#' fullseq(shide::jdate(c("1405-05-11", "1405-06-15")), "1 month")
+#' fullseq(shide::jdatetime(c("1405-05-11 10:12:00", "1405-05-11 11:45:00")), "1 hour")
 #' @method fullseq jdate
 #' @export
 fullseq.jdate <- function(range, size, ...) {

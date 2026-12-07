@@ -39,6 +39,8 @@ Examples include "2 days",  "15 min" and "15 minute".
 }
 
 \examples{
-fullseq(jdate(c("1405-05-11", "1405-06-15")), "1 month")
-fullseq(jdatetime(c("1405-05-11 10:12:00", "1405-05-11 11:45:00")), "1 hour")
+library(scales)
+
+fullseq(shide::jdate(c("1405-05-11", "1405-06-15")), "1 month")
+fullseq(shide::jdatetime(c("1405-05-11 10:12:00", "1405-05-11 11:45:00")), "1 hour")
 }

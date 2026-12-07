@@ -35,7 +35,7 @@ scale_y_jdate(
   expand = waiver(),
   oob = censor,
   guide = waiver(),
-  position = "bottom"
+  position = "left"
 )
 
 scale_x_jdatetime(
@@ -67,7 +67,7 @@ scale_y_jdatetime(
   expand = waiver(),
   oob = censor,
   guide = waiver(),
-  position = "bottom"
+  position = "left"
 )
 }
 \arguments{
@@ -173,7 +173,7 @@ Jalali calendar.
 \examples{
 library(ggplot2)
 
-one_month <- jdate("1405-05-15") + 0:29
+one_month <- shide::jdate("1405-05-15") + 0:29
 set.seed(1)
 df <- data.frame(date = one_month, price = runif(30))
 base <- ggplot(df, aes(date, price)) +

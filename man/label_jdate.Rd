@@ -12,6 +12,10 @@ label_jdatetime(format = NULL, tz = NULL, ...)
 \arguments{
 \item{format}{A date or date-time format string.}
 
+\item{...}{Additional arguments passed to the corresponding
+\code{format()} method. These can be used to supply custom labels through
+the \code{labels} argument.}
+
 \item{tz}{Optional time zone for \code{jdatetime} objects.}
 }
 \value{
@@ -24,7 +28,7 @@ These functions are primarily intended for use with the \code{labels} argument o
 \code{ggsh} scales such as \code{scale_x_jdate()} and \code{scale_x_jdatetime()}.
 }
 \examples{
-x <- seq(jdatetime("1405-04-15", format = "\%F"), by = "1 month", length.out = 2)
+x <- seq(shide::jdatetime("1405-04-15", format = "\%F"), by = "1 month", length.out = 2)
 demo_jdatetime(x)
 demo_jdatetime(x, labels = label_jdatetime("\%m/\%d"))
 demo_jdatetime(x, labels = label_jdatetime("\%e \%B"))

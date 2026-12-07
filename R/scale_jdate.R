@@ -36,7 +36,7 @@
 #' @examples
 #' library(ggplot2)
 #'
-#' one_month <- jdate("1405-05-15") + 0:29
+#' one_month <- shide::jdate("1405-05-15") + 0:29
 #' set.seed(1)
 #' df <- data.frame(date = one_month, price = runif(30))
 #' base <- ggplot(df, aes(date, price)) +
@@ -139,7 +139,7 @@ scale_y_jdate <- function(
     expand = waiver(),
     oob = censor,
     guide = waiver(),
-    position = "bottom"
+    position = "left"
 ) {
     sc <- jdatetime_scale(
         y_aes,
@@ -216,7 +216,7 @@ scale_y_jdatetime <- function(
     expand = waiver(),
     oob = censor,
     guide = waiver(),
-    position = "bottom"
+    position = "left"
 ) {
     sc <- jdatetime_scale(
         y_aes,
@@ -269,7 +269,7 @@ jdatetime_scale <- function(
         breaks <- breaks_width_ggsh(date_breaks)
     }
     if (!is_waiver(date_minor_breaks)) {
-        check_string(date_breaks)
+        check_string(date_minor_breaks)
         minor_breaks <- breaks_width_ggsh(date_minor_breaks)
     }
     if (!is_waiver(date_labels)) {
